@@ -1,0 +1,129 @@
+{% extends 'calculator/base.html' %}
+{% load static %}
+
+{% block title %}Visualizations - Carbon Footprint Calculator{% endblock %}
+
+{% block content %}
+<section class="visualize-section py-5">
+    <div class="container">
+        <div class="mb-5">
+            <h1 class="fw-bold mb-2">
+                <i class="fas fa-chart-pie"></i> Your Carbon Emission Visualizations
+            </h1>
+            <p class="lead text-muted">Interactive charts showing your emission breakdown</p>
+        </div>
+
+        {% if pie_chart %}
+        <!-- Pie Chart -->
+        <div class="row mb-5">
+            <div class="col-lg-6">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-chart-pie"></i> Emission Categories (Pie Chart)
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <img src="{{ pie_chart }}" alt="Pie Chart" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bar Chart -->
+            <div class="col-lg-6">
+                <div class="card shadow">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-chart-bar"></i> Emission Comparison (Bar Chart)
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        {% if bar_chart %}
+                            <img src="{{ bar_chart }}" alt="Bar Chart" class="img-fluid">
+                        {% else %}
+                            <p class="text-muted">Chart not available</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trend Chart -->
+        {% if trend_chart %}
+        <div class="row mb-5">
+            <div class="col-lg-12">
+                <div class="card shadow">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-chart-line"></i> Your Emission Trend Over Time
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <img src="{{ trend_chart }}" alt="Trend Chart" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Summary Statistics -->
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <div class="card h-100 shadow">
+                    <div class="card-body text-center">
+                        <h6 class="text-muted">Largest Emission Source</h6>
+                        {% with max_emission=carbon_data|max_emission %}
+                            <h3 class="fw-bold">{{ max_emission }}</h3>
+                        {% endwith %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 mb-4">
+                <div class="card h-100 shadow">
+                    <div class="card-body text-center">
+                        <h6 class="text-muted">Annual CO2 Emissions</h6>
+                        <h3 class="fw-bold">{{ carbon_data.total_emission|floatformat:2 }} kg</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 mb-4">
+                <div class="card h-100 shadow">
+                    <div class="card-body text-center">
+                        <h6 class="text-muted">Emission Level</h6>
+                        {% if carbon_data.emission_level == 'low' %}
+                            <h3 class="fw-bold text-success">LOW</h3>
+                        {% elif carbon_data.emission_level == 'medium' %}
+                            <h3 class="fw-bold text-warning">MEDIUM</h3>
+                        {% else %}
+                            <h3 class="fw-bold text-danger">HIGH</h3>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% else %}
+        <div class="alert alert-warning" role="alert">
+            <h4 class="alert-heading">Charts Not Generated</h4>
+            <p>The visualization charts could not be generated. Please try again.</p>
+        </div>
+        {% endif %}
+
+        <!-- Navigation -->
+        <div class="row mt-5">
+            <div class="col-md-6">
+                <a href="{% url 'result' carbon_data.pk %}" class="btn btn-primary btn-lg w-100">
+                    <i class="fas fa-arrow-left"></i> Back to Results
+                </a>
+            </div>
+            <div class="col-md-6">
+                <a href="{% url 'dashboard' %}" class="btn btn-outline-primary btn-lg w-100">
+                    <i class="fas fa-home"></i> Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

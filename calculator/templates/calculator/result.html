@@ -1,0 +1,252 @@
+{% extends 'calculator/base.html' %}
+{% load static %}
+{% load custom_filters %}
+
+{% block title %}Results - Carbon Footprint Calculator{% endblock %}
+
+{% block content %}
+<section class="result-section py-5">
+    <div class="container">
+        <!-- Header -->
+        <div class="text-center mb-5">
+            <h1 class="fw-bold mb-3">Your Carbon Footprint Results</h1>
+            <p class="lead text-muted">Calculated on {{ carbon_data.creation_date|date:"M d, Y \a\t H:i" }}</p>
+        </div>
+
+        <!-- Main Result Card -->
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-8">
+                <div class="card shadow-lg border-0">
+                    <div class="card-body p-5 text-center">
+                        <h2 class="mb-4">Your Total Annual Carbon Footprint</h2>
+                        
+                        <div class="result-display mb-4">
+                            <h1 class="display-3 fw-bold 
+                                {% if carbon_data.emission_level == 'low' %}text-success
+                                {% elif carbon_data.emission_level == 'medium' %}text-warning
+                                {% else %}text-danger{% endif %};">
+                                {{ carbon_data.total_emission|floatformat:2 }}
+                            </h1>
+                            <p class="h4">kg CO<sub>2</sub> per year</p>
+                        </div>
+
+                        <div class="mb-4">
+                            {% if carbon_data.emission_level == 'low' %}
+                                <span class="badge bg-success p-3 fs-6">
+                                    <i class="fas fa-check-circle"></i> LOW EMISSION
+                                </span>
+                                <p class="mt-3 text-success fw-bold">
+                                    Great job! Your carbon footprint is below average. Keep up the sustainable lifestyle!
+                                </p>
+                            {% elif carbon_data.emission_level == 'medium' %}
+                                <span class="badge bg-warning p-3 fs-6">
+                                    <i class="fas fa-exclamation-triangle"></i> MEDIUM EMISSION
+                                </span>
+                                <p class="mt-3 text-warning fw-bold">
+                                    You're close to average. Follow the suggestions below to reduce your footprint!
+                                </p>
+                            {% else %}
+                                <span class="badge bg-danger p-3 fs-6">
+                                    <i class="fas fa-alert-circle"></i> HIGH EMISSION
+                                </span>
+                                <p class="mt-3 text-danger fw-bold">
+                                    Your emissions are above average. The suggestions below can help significantly!
+                                </p>
+                            {% endif %}
+                        </div>
+
+                        <hr>
+
+                        <div class="row text-center mt-4">
+                            <div class="col-md-6">
+                                <h6 class="text-muted">Region Type</h6>
+                                <p class="fw-bold">{{ carbon_data.get_region_display }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <h6 class="text-muted">Primary Diet</h6>
+                                <p class="fw-bold">{{ carbon_data.get_food_habit_display }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Breakdown -->
+        <div class="row mb-5">
+            <div class="col-lg-6 mb-4">
+                <div class="card h-100 shadow">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-chart-pie"></i> Emission Breakdown by Category
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="breakdown-list">
+                            <div class="breakdown-item mb-3">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span><i class="fas fa-car" style="color: #FF6B6B;"></i> <strong>Transport</strong></span>
+                                    <span class="fw-bold">{{ carbon_data.transport_emission|floatformat:2 }} kg</span>
+                                </div>
+                                <div class="progress">
+                                    {% if carbon_data.total_emission > 0 %}
+                                        {% widthratio carbon_data.transport_emission carbon_data.total_emission 100 as transport_percent %}
+                                        <div class="progress-bar" style="width: {{ transport_percent }}%; background-color: #FF6B6B;"></div>
+                                    {% else %}
+                                        <div class="progress-bar" style="width: 0%; background-color: #FF6B6B;"></div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="breakdown-item mb-3">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span><i class="fas fa-lightbulb" style="color: #FFC107;"></i> <strong>Electricity</strong></span>
+                                    <span class="fw-bold">{{ carbon_data.electricity_emission|floatformat:2 }} kg</span>
+                                </div>
+                                <div class="progress">
+                                    {% if carbon_data.total_emission > 0 %}
+                                        {% widthratio carbon_data.electricity_emission carbon_data.total_emission 100 as electricity_percent %}
+                                        <div class="progress-bar" style="width: {{ electricity_percent }}%; background-color: #FFC107;"></div>
+                                    {% else %}
+                                        <div class="progress-bar" style="width: 0%; background-color: #FFC107;"></div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="breakdown-item mb-3">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span><i class="fas fa-apple-alt" style="color: #4ECDC4;"></i> <strong>Food</strong></span>
+                                    <span class="fw-bold">{{ carbon_data.food_emission|floatformat:2 }} kg</span>
+                                </div>
+                                <div class="progress">
+                                    {% if carbon_data.total_emission > 0 %}
+                                        {% widthratio carbon_data.food_emission carbon_data.total_emission 100 as food_percent %}
+                                        <div class="progress-bar" style="width: {{ food_percent }}%; background-color: #4ECDC4;"></div>
+                                    {% else %}
+                                        <div class="progress-bar" style="width: 0%; background-color: #4ECDC4;"></div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="breakdown-item mb-3">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span><i class="fas fa-tint" style="color: #45B7D1;"></i> <strong>Water Usage</strong></span>
+                                    <span class="fw-bold">{{ carbon_data.water_emission|floatformat:2 }} kg</span>
+                                </div>
+                                <div class="progress">
+                                    {% if carbon_data.total_emission > 0 %}
+                                        {% widthratio carbon_data.water_emission carbon_data.total_emission 100 as water_percent %}
+                                        <div class="progress-bar" style="width: {{ water_percent }}%; background-color: #45B7D1;"></div>
+                                    {% else %}
+                                        <div class="progress-bar" style="width: 0%; background-color: #45B7D1;"></div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="breakdown-item">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span><i class="fas fa-trash" style="color: #98D8C8;"></i> <strong>Waste</strong></span>
+                                    <span class="fw-bold">{{ carbon_data.waste_emission|floatformat:2 }} kg</span>
+                                </div>
+                                <div class="progress">
+                                    {% if carbon_data.total_emission > 0 %}
+                                        {% widthratio carbon_data.waste_emission carbon_data.total_emission 100 as waste_percent %}
+                                        <div class="progress-bar" style="width: {{ waste_percent }}%; background-color: #98D8C8;"></div>
+                                    {% else %}
+                                        <div class="progress-bar" style="width: 0%; background-color: #98D8C8;"></div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visualization Button -->
+            <div class="col-lg-6 mb-4">
+                <div class="card h-100 shadow bg-light">
+                    <div class="card-body d-flex flex-column justify-content-center text-center">
+                        <i class="fas fa-chart-bar fa-5x mb-4" style="color: #667eea;"></i>
+                        <h5 class="mb-3">See Visual Breakdown</h5>
+                        <p class="text-muted mb-4">
+                            View interactive pie charts and bar graphs showing your emissions breakdown
+                        </p>
+                        <a href="{% url 'visualize' carbon_data.pk %}" class="btn btn-primary btn-lg">
+                            <i class="fas fa-arrow-right"></i> View Visualizations
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reduction Suggestions -->
+        <div class="card shadow mb-5">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-lightbulb"></i> Personalized Reduction Suggestions
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if suggestions %}
+                    {% for suggestion in suggestions %}
+                    <div class="accordion mb-3" id="accordion{{ forloop.counter }}">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" 
+                                        data-bs-target="#collapse{{ forloop.counter }}">
+                                    <i class="fas fa-bookmark me-3"></i>
+                                    <strong>{{ suggestion.title }}</strong>
+                                    <span class="badge bg-success ms-auto">
+                                        -{{ suggestion.potential_reduction|floatformat:0 }} kg CO₂
+                                    </span>
+                                </button>
+                            </h2>
+                            <div id="collapse{{ forloop.counter }}" class="accordion-collapse collapse" 
+                                 data-bs-parent="#accordion{{ forloop.counter }}">
+                                <div class="accordion-body">
+                                    <ul class="mb-0">
+                                        {% for s in suggestion.suggestions %}
+                                            <li class="mb-2">{{ s }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-success">
+                        <i class="fas fa-check-circle"></i> Excellent! Your carbon footprint is already optimized!
+                    </p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <a href="{% url 'carbon_form' %}" class="btn btn-primary btn-lg w-100">
+                    <i class="fas fa-redo"></i> Calculate Again
+                </a>
+            </div>
+            <div class="col-md-6 mb-3">
+                <a href="{% url 'dashboard' %}" class="btn btn-outline-primary btn-lg w-100">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .breakdown-item {
+        padding: 10px 0;
+    }
+    .result-display {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 15px;
+        padding: 30px;
+    }
+</style>
+{% endblock %}

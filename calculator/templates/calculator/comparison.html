@@ -1,0 +1,168 @@
+{% extends 'calculator/base.html' %}
+{% load static %}
+
+{% block title %}Comparison - Carbon Footprint Calculator{% endblock %}
+
+{% block content %}
+<section class="comparison-section py-5">
+    <div class="container">
+        <div class="mb-5">
+            <h1 class="fw-bold mb-2">
+                <i class="fas fa-chart-pie"></i> Your Carbon Footprint Comparison
+            </h1>
+            <p class="lead text-muted">See how your emissions compare with the community average</p>
+        </div>
+
+        <!-- Main Comparison Card -->
+        <div class="row mb-5">
+            <div class="col-lg-6">
+                <div class="card shadow h-100">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Your Statistics</h5>
+                    </div>
+                    <div class="card-body text-center py-5">
+                        <h2 class="display-4 fw-bold" style="color: #667eea;">
+                            {{ user_avg|floatformat:2 }}
+                        </h2>
+                        <p class="lead">kg CO2/year (Average)</p>
+                        <hr>
+                        <p class="text-muted">Based on {{ user_calcs_count }} calculations</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="card shadow h-100">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">Community Average</h5>
+                    </div>
+                    <div class="card-body text-center py-5">
+                        <h2 class="display-4 fw-bold" style="color: #4ECDC4;">
+                            {{ platform_avg|floatformat:2 }}
+                        </h2>
+                        <p class="lead">kg CO2/year (Average)</p>
+                        <hr>
+                        <div class="alert alert-light mb-0">
+                            {% if user_avg < platform_avg %}
+                                <i class="fas fa-check-circle" style="color: #28A745;"></i> 
+                                <strong>You're {{ platform_avg|subtract:user_avg|floatformat:2 }} kg below average!</strong>
+                            {% elif user_avg > platform_avg %}
+                                <i class="fas fa-arrow-up" style="color: #DC3545;"></i>
+                                <strong>You're {{ user_avg|subtract:platform_avg|floatformat:2 }} kg above average</strong>
+                            {% else %}
+                                <strong>You're at community average</strong>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics by Level -->
+        {% if stats.by_level %}
+        <div class="card shadow mb-5">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-chart-bar"></i> Statistics by Emission Level
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {% for level, data in stats.by_level.items %}
+                    <div class="col-md-4 mb-3">
+                        <div class="card border-0 bg-light">
+                            <div class="card-body">
+                                {% if level == 'low' %}
+                                    <span class="badge bg-success p-2">Low (&lt;3000 kg)</span>
+                                {% elif level == 'medium' %}
+                                    <span class="badge bg-warning p-2">Medium (3000-6000 kg)</span>
+                                {% else %}
+                                    <span class="badge bg-danger p-2">High (&gt;6000 kg)</span>
+                                {% endif %}
+                                <h6 class="mt-3 text-muted">Users: {{ data.count }}</h6>
+                                <h4 class="fw-bold">{{ data.avg_emission|floatformat:0 }} kg</h4>
+                                <small class="text-muted">Average emission</small>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Statistics by Region -->
+        {% if stats.by_region %}
+        <div class="card shadow mb-5">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-map-marker-alt"></i> Statistics by Region
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Region</th>
+                                <th>Users</th>
+                                <th>Average Emission</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for region, data in stats.by_region.items %}
+                            <tr>
+                                <td>{{ region }}</td>
+                                <td>{{ data.count }}</td>
+                                <td><strong>{{ data.avg_emission|floatformat:0 }} kg CO2</strong></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Statistics by Food Habit -->
+        {% if stats.by_food %}
+        <div class="card shadow mb-5">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">
+                    <i class="fas fa-apple-alt"></i> Statistics by Diet Type
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {% for food, data in stats.by_food.items %}
+                    <div class="col-md-4 mb-3">
+                        <div class="card border-0">
+                            <div class="card-body text-center">
+                                <h6 class="fw-bold">{{ food }}</h6>
+                                <h4 class="fw-bold text-primary">{{ data.avg_emission|floatformat:0 }} kg</h4>
+                                <small class="text-muted">{{ data.count }} users</small>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Navigation -->
+        <div class="row">
+            <div class="col-md-6">
+                <a href="{% url 'dashboard' %}" class="btn btn-primary btn-lg w-100">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+            <div class="col-md-6">
+                <a href="{% url 'carbon_form' %}" class="btn btn-outline-primary btn-lg w-100">
+                    <i class="fas fa-calculator"></i> New Calculation
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,197 @@
+{% extends 'calculator/base.html' %}
+{% load static %}
+
+{% block title %}Home - Carbon Footprint Calculator{% endblock %}
+
+{% block content %}
+<section class="hero-section text-white py-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">
+                    <i class="fas fa-leaf"></i> Carbon Footprint Calculator
+                </h1>
+                <p class="lead mb-4">
+                    Discover your environmental impact and join the global movement towards 
+                    sustainable living aligned with SDG-13: Climate Action.
+                </p>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'carbon_form' %}" class="btn btn-light btn-lg me-3">
+                        <i class="fas fa-calculator"></i> Calculate Now
+                    </a>
+                    <a href="{% url 'dashboard' %}" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-chart-bar"></i> My Dashboard
+                    </a>
+                {% else %}
+                    <a href="{% url 'signup' %}" class="btn btn-light btn-lg me-3">
+                        <i class="fas fa-user-plus"></i> Get Started
+                    </a>
+                    <a href="{% url 'about_sdg' %}" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-info-circle"></i> Learn More
+                    </a>
+                {% endif %}
+            </div>
+            <div class="col-lg-6">
+                <img src="{% static 'images/earth.svg' %}" alt="Earth" class="img-fluid" style="max-height: 400px;">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section py-5">
+    <div class="container">
+        <h2 class="text-center mb-5 fw-bold">Why Calculate Your Carbon Footprint?</h2>
+        
+        <div class="row">
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="fas fa-chart-pie fa-3x mb-3" style="color: #FF6B6B;"></i>
+                        <h5 class="card-title">Know Your Impact</h5>
+                        <p class="card-text">
+                            Understand exactly how much CO2 you emit from your daily activities.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="fas fa-lightbulb fa-3x mb-3" style="color: #FFC107;"></i>
+                        <h5 class="card-title">Get Suggestions</h5>
+                        <p class="card-text">
+                            Receive personalized tips to reduce your carbon footprint.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="fas fa-chart-line fa-3x mb-3" style="color: #4ECDC4;"></i>
+                        <h5 class="card-title">Track Progress</h5>
+                        <p class="card-text">
+                            Monitor your progress over time with detailed visualizations.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="fas fa-globe fa-3x mb-3" style="color: #45B7D1;"></i>
+                        <h5 class="card-title">Make a Difference</h5>
+                        <p class="card-text">
+                            Every action counts! Help achieve climate goals (SDG-13).
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Statistics Section -->
+<section class="statistics-section py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5 fw-bold">Community Impact</h2>
+        
+        <div class="row text-center">
+            <div class="col-md-4 mb-4">
+                <div class="stat-card p-4">
+                    <h3 class="display-5 fw-bold" style="color: #667eea;">
+                        {{ featured_stats.total_users }}
+                    </h3>
+                    <p class="lead">Active Users</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="stat-card p-4">
+                    <h3 class="display-5 fw-bold" style="color: #764ba2;">
+                        {{ featured_stats.total_emissions|floatformat:0 }}
+                    </h3>
+                    <p class="lead">kg CO2 Calculated</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="stat-card p-4">
+                    <h3 class="display-5 fw-bold" style="color: #FF6B6B;">
+                        {{ featured_stats.avg_emission|floatformat:0 }}
+                    </h3>
+                    <p class="lead">Average Emissions</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="how-it-works py-5">
+    <div class="container">
+        <h2 class="text-center mb-5 fw-bold">How It Works</h2>
+        
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="timeline">
+                    <div class="timeline-item mb-4">
+                        <div class="timeline-number">1</div>
+                        <div class="timeline-content">
+                            <h5>Sign Up</h5>
+                            <p>Create a free account in seconds.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item mb-4">
+                        <div class="timeline-number">2</div>
+                        <div class="timeline-content">
+                            <h5>Enter Your Data</h5>
+                            <p>Provide information about your daily activities (transport, energy, food, etc.)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item mb-4">
+                        <div class="timeline-number">3</div>
+                        <div class="timeline-content">
+                            <h5>Get Results</h5>
+                            <p>See your carbon footprint broken down by category.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-number">4</div>
+                        <div class="timeline-content">
+                            <h5>Take Action</h5>
+                            <p>Receive personalized suggestions to reduce your emissions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section text-white py-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <div class="container text-center">
+        <h2 class="mb-4">Ready to Make a Difference?</h2>
+        {% if user.is_authenticated %}
+            <p class="lead mb-4">Start calculating your carbon footprint today and join thousands making an impact.</p>
+            <a href="{% url 'carbon_form' %}" class="btn btn-light btn-lg">
+                <i class="fas fa-arrow-right"></i> Calculate My Footprint
+            </a>
+        {% else %}
+            <p class="lead mb-4">Join our community and take control of your environmental impact.</p>
+            <a href="{% url 'signup' %}" class="btn btn-light btn-lg me-2">
+                <i class="fas fa-user-plus"></i> Sign Up Free
+            </a>
+            <a href="{% url 'login' %}" class="btn btn-outline-light btn-lg">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </a>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

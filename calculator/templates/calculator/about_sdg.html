@@ -1,0 +1,185 @@
+{% extends 'calculator/base.html' %}
+{% load static %}
+
+{% block title %}About SDG-13 - Carbon Footprint Calculator{% endblock %}
+
+{% block content %}
+<section class="sdg-section py-5">
+    <div class="container">
+        <!-- Header -->
+        <div class="text-center mb-5">
+            <h1 class="fw-bold mb-3">
+                <i class="fas fa-globe"></i> SDG-13: Climate Action
+            </h1>
+            <p class="lead text-muted">Sustainable Development Goal 13</p>
+        </div>
+
+        <!-- Main Info -->
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-10">
+                <div class="card shadow mb-4">
+                    <div class="card-body p-5">
+                        <h3 class="fw-bold mb-4">
+                            Take Urgent Action to Combat Climate Change and Its Impacts
+                        </h3>
+                        
+                        <p class="lead mb-4">
+                            Climate change is a global challenge that affects every country on every continent. 
+                            It disrupts national economies and affects lives, costing people, communities, and countries 
+                            dearly today and even more tomorrow.
+                        </p>
+
+                        <p>
+                            Climate change impacts are already being felt around the world. Glaciers are melting, 
+                            sea levels are rising, weather patterns are shifting, and ecosystems are changing. 
+                            Yet current efforts are insufficient to address climate change.
+                        </p>
+
+                        <div class="alert alert-info mt-4">
+                            <h6 class="alert-heading">What is Climate Change?</h6>
+                            Climate change refers to long-term shifts in global temperatures and weather patterns, 
+                            primarily caused by human activities, especially the emission of greenhouse gases like CO2.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Key Targets -->
+                <div class="card shadow mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-bullseye"></i> Key Targets
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="target-item">
+                                    <h6 class="fw-bold text-primary mb-2">Target 13.1</h6>
+                                    <p class="mb-0">
+                                        Strengthen resilience and adaptive capacity to climate-related hazards 
+                                        and natural disasters
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <div class="target-item">
+                                    <h6 class="fw-bold text-primary mb-2">Target 13.2</h6>
+                                    <p class="mb-0">
+                                        Integrate climate change mitigation into national policies, strategies, 
+                                        and planning
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <div class="target-item">
+                                    <h6 class="fw-bold text-primary mb-2">Target 13.3</h6>
+                                    <p class="mb-0">
+                                        Improve education and awareness on climate change mitigation and impacts
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <div class="target-item">
+                                    <h6 class="fw-bold text-primary mb-2">Target 13.a</h6>
+                                    <p class="mb-0">
+                                        Implement the UNFCCC on climate change commitment
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Why This Matters -->
+                <div class="card shadow mb-4">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-heart"></i> Why This Matters
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li class="mb-3">
+                                <i class="fas fa-check-circle text-success"></i>
+                                <strong>Health:</strong> Climate change increases risks of respiratory and infectious diseases
+                            </li>
+                            <li class="mb-3">
+                                <i class="fas fa-check-circle text-success"></i>
+                                <strong>Economy:</strong> Severe weather and natural disasters cause economic losses
+                            </li>
+                            <li class="mb-3">
+                                <i class="fas fa-check-circle text-success"></i>
+                                <strong>Food Security:</strong> Agricultural productivity is threatened by changing weather
+                            </li>
+                            <li class="mb-3">
+                                <i class="fas fa-check-circle text-success"></i>
+                                <strong>Biodiversity:</strong> Species extinction rates are accelerating
+                            </li>
+                            <li class="mb-3">
+                                <i class="fas fa-check-circle text-success"></i>
+                                <strong>Migration:</strong> Climate change creates climate refugees and displacement
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- How You Can Help -->
+                <div class="card shadow bg-light mb-4">
+                    <div class="card-header bg-warning text-dark">
+                        <h5 class="mb-0">
+                            <i class="fas fa-lightbulb"></i> How You Can Help
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <h6 class="fw-bold">Individual Actions:</h6>
+                                <ul class="small">
+                                    <li>Reduce energy consumption at home</li>
+                                    <li>Use sustainable transport (cycling, public transit)</li>
+                                    <li>Reduce meat consumption</li>
+                                    <li>Recycle and reduce waste</li>
+                                    <li>Support renewable energy</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <h6 class="fw-bold">Community Actions:</h6>
+                                <ul class="small">
+                                    <li>Advocate for climate policies</li>
+                                    <li>Participate in environmental organizations</li>
+                                    <li>Share knowledge and educate others</li>
+                                    <li>Support sustainable businesses</li>
+                                    <li>Vote for climate-conscious leaders</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Call to Action -->
+                <div class="card shadow bg-primary text-white">
+                    <div class="card-body p-5 text-center">
+                        <h4 class="fw-bold mb-3">Start Your Journey Today</h4>
+                        <p class="lead mb-4">
+                            Every action counts! Calculate your carbon footprint and discover how you can 
+                            make a real difference for our planet.
+                        </p>
+                        {% if user.is_authenticated %}
+                            <a href="{% url 'carbon_form' %}" class="btn btn-light btn-lg">
+                                <i class="fas fa-calculator"></i> Calculate My Footprint
+                            </a>
+                        {% else %}
+                            <a href="{% url 'signup' %}" class="btn btn-light btn-lg">
+                                <i class="fas fa-user-plus"></i> Get Started Free
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

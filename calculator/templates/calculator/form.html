@@ -1,0 +1,150 @@
+{% extends 'calculator/base.html' %}
+{% load static %}
+
+{% block title %}Calculate Carbon Footprint - Carbon Footprint Calculator{% endblock %}
+
+{% block content %}
+<section class="form-section py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <h2 class="mb-0">
+                            <i class="fas fa-calculator"></i> Calculate Your Carbon Footprint
+                        </h2>
+                        <p class="mb-0 small mt-2">Provide your daily activity details (all fields required)</p>
+                    </div>
+
+                    <div class="card-body p-5">
+                        <form method="POST">
+                            {% csrf_token %}
+
+                            <!-- Region -->
+                            <div class="mb-4">
+                                <label for="{{ form.region.id_for_label }}" class="form-label fw-bold">
+                                    {{ form.region.label }} <span class="text-danger">*</span>
+                                </label>
+                                {{ form.region }}
+                                <small class="text-muted d-block mt-2">
+                                    <i class="fas fa-info-circle"></i>
+                                    Urban: Cities with high population density
+                                    | Semi-Urban: Towns | Rural: Countryside areas
+                                </small>
+                            </div>
+
+                            <!-- Transport -->
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <label for="{{ form.transport_km.id_for_label }}" class="form-label fw-bold">
+                                        {{ form.transport_km.label }} <span class="text-danger">*</span>
+                                    </label>
+                                    {{ form.transport_km }}
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <label for="{{ form.transport_type.id_for_label }}" class="form-label fw-bold">
+                                        {{ form.transport_type.label }} <span class="text-danger">*</span>
+                                    </label>
+                                    {{ form.transport_type }}
+                                </div>
+                            </div>
+
+                            <!-- Electricity -->
+                            <div class="mb-4">
+                                <label for="{{ form.electricity_units.id_for_label }}" class="form-label fw-bold">
+                                    {{ form.electricity_units.label }} <span class="text-danger">*</span>
+                                </label>
+                                {{ form.electricity_units }}
+                                <small class="text-muted d-block mt-2">
+                                    <i class="fas fa-lightbulb"></i>
+                                    Check your electricity bill for monthly units (kWh)
+                                </small>
+                            </div>
+
+                            <!-- House Type -->
+                            <div class="mb-4">
+                                <label for="{{ form.house_type.id_for_label }}" class="form-label fw-bold">
+                                    {{ form.house_type.label }} <span class="text-danger">*</span>
+                                </label>
+                                {{ form.house_type }}
+                            </div>
+
+                            <!-- Food Habit -->
+                            <div class="mb-4">
+                                <label for="{{ form.food_habit.id_for_label }}" class="form-label fw-bold">
+                                    {{ form.food_habit.label }} <span class="text-danger">*</span>
+                                </label>
+                                {{ form.food_habit }}
+                                <small class="text-muted d-block mt-2">
+                                    <i class="fas fa-leaf"></i>
+                                    Diet has significant impact on carbon emissions
+                                </small>
+                            </div>
+
+                            <!-- Water Usage -->
+                            <div class="mb-4">
+                                <label for="{{ form.water_usage.id_for_label }}" class="form-label fw-bold">
+                                    {{ form.water_usage.label }} <span class="text-danger">*</span>
+                                </label>
+                                {{ form.water_usage }}
+                            </div>
+
+                            <!-- Waste Generation -->
+                            <div class="mb-4">
+                                <label for="{{ form.waste_generation.id_for_label }}" class="form-label fw-bold">
+                                    {{ form.waste_generation.label }} <span class="text-danger">*</span>
+                                </label>
+                                {{ form.waste_generation }}
+                                <small class="text-muted d-block mt-2">
+                                    <i class="fas fa-trash"></i>
+                                    Estimate how much waste you generate per week (garbage, plastics, etc.)
+                                </small>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary btn-lg fw-bold">
+                                    <i class="fas fa-arrow-right"></i> Calculate My Footprint
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- Information Box -->
+                        <div class="alert alert-light mt-5 border">
+                            <h6 class="alert-heading">
+                                <i class="fas fa-info-circle"></i> How is Your Carbon Footprint Calculated?
+                            </h6>
+                            <p class="mb-2">We use established emission factors based on:</p>
+                            <ul class="small mb-0">
+                                <li><strong>Transport:</strong> Vehicle type × Distance × 0.05-0.2 kg CO2/km</li>
+                                <li><strong>Electricity:</strong> Monthly units × 0.75 kg CO2/kWh (Indian average)</li>
+                                <li><strong>Food:</strong> Diet type × 2.5-5.5 kg CO2/day</li>
+                                <li><strong>Water:</strong> Usage pattern × 0.4 kg CO2/unit</li>
+                                <li><strong>Waste:</strong> Weight × 0.5 kg CO2/kg</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tips Section -->
+                <div class="card shadow mt-4">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-lightbulb"></i> Tips for Accurate Calculation
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="mb-0">
+                            <li>Check your monthly electricity bill for accurate consumption</li>
+                            <li>Estimate weekly travel distance (multiply daily commute by 5)</li>
+                            <li>Consider all modes of transport you use (bike, bus, car, etc.)</li>
+                            <li>Be honest about your waste generation for better insights</li>
+                            <li>You can recalculate anytime to track your progress</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

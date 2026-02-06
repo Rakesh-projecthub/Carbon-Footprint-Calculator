@@ -5,34 +5,38 @@
 
 {% block content %}
 <section class="hero-section text-white py-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-    <div class="container">
+    <div class="container position-relative">
         <div class="row align-items-center">
             <div class="col-lg-6">
                 <h1 class="display-4 fw-bold mb-4">
                     <i class="fas fa-leaf"></i> Carbon Footprint Calculator
                 </h1>
-                <p class="lead mb-4">
+                <p class="lead mb-4" style="font-size: 1.25rem; line-height: 1.8;">
                     Discover your environmental impact and join the global movement towards 
                     sustainable living aligned with SDG-13: Climate Action.
                 </p>
                 {% if user.is_authenticated %}
-                    <a href="{% url 'carbon_form' %}" class="btn btn-light btn-lg me-3">
-                        <i class="fas fa-calculator"></i> Calculate Now
-                    </a>
-                    <a href="{% url 'dashboard' %}" class="btn btn-outline-light btn-lg">
-                        <i class="fas fa-chart-bar"></i> My Dashboard
-                    </a>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="{% url 'carbon_form' %}" class="btn btn-light btn-lg">
+                            <i class="fas fa-calculator"></i> Calculate Now
+                        </a>
+                        <a href="{% url 'dashboard' %}" class="btn btn-outline-light btn-lg">
+                            <i class="fas fa-chart-bar"></i> My Dashboard
+                        </a>
+                    </div>
                 {% else %}
-                    <a href="{% url 'signup' %}" class="btn btn-light btn-lg me-3">
-                        <i class="fas fa-user-plus"></i> Get Started
-                    </a>
-                    <a href="{% url 'about_sdg' %}" class="btn btn-outline-light btn-lg">
-                        <i class="fas fa-info-circle"></i> Learn More
-                    </a>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="{% url 'signup' %}" class="btn btn-light btn-lg">
+                            <i class="fas fa-user-plus"></i> Get Started
+                        </a>
+                        <a href="{% url 'about_sdg' %}" class="btn btn-outline-light btn-lg">
+                            <i class="fas fa-info-circle"></i> Learn More
+                        </a>
+                    </div>
                 {% endif %}
             </div>
             <div class="col-lg-6">
-                <img src="{% static 'images/earth.svg' %}" alt="Earth" class="img-fluid" style="max-height: 400px;">
+                <img src="{% static 'images/earth.webp' %}" alt="Earth" class="img-fluid" style="max-height: 400px; animation: float 3s ease-in-out infinite;">
             </div>
         </div>
     </div>
@@ -43,11 +47,13 @@
     <div class="container">
         <h2 class="text-center mb-5 fw-bold">Why Calculate Your Carbon Footprint?</h2>
         
-        <div class="row">
-            <div class="col-md-6 col-lg-3 mb-4">
-                <div class="card h-100 shadow-sm">
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 shadow-sm border-0">
                     <div class="card-body text-center">
-                        <i class="fas fa-chart-pie fa-3x mb-3" style="color: #FF6B6B;"></i>
+                        <div style="font-size: 3rem; margin-bottom: 15px; color: #FF6B6B;">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
                         <h5 class="card-title">Know Your Impact</h5>
                         <p class="card-text">
                             Understand exactly how much CO2 you emit from your daily activities.
@@ -56,10 +62,12 @@
                 </div>
             </div>
             
-            <div class="col-md-6 col-lg-3 mb-4">
-                <div class="card h-100 shadow-sm">
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 shadow-sm border-0">
                     <div class="card-body text-center">
-                        <i class="fas fa-lightbulb fa-3x mb-3" style="color: #FFC107;"></i>
+                        <div style="font-size: 3rem; margin-bottom: 15px; color: #FFC107;">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
                         <h5 class="card-title">Get Suggestions</h5>
                         <p class="card-text">
                             Receive personalized tips to reduce your carbon footprint.
@@ -68,10 +76,12 @@
                 </div>
             </div>
             
-            <div class="col-md-6 col-lg-3 mb-4">
-                <div class="card h-100 shadow-sm">
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 shadow-sm border-0">
                     <div class="card-body text-center">
-                        <i class="fas fa-chart-line fa-3x mb-3" style="color: #4ECDC4;"></i>
+                        <div style="font-size: 3rem; margin-bottom: 15px; color: #4ECDC4;">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
                         <h5 class="card-title">Track Progress</h5>
                         <p class="card-text">
                             Monitor your progress over time with detailed visualizations.
@@ -80,10 +90,12 @@
                 </div>
             </div>
             
-            <div class="col-md-6 col-lg-3 mb-4">
-                <div class="card h-100 shadow-sm">
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 shadow-sm border-0">
                     <div class="card-body text-center">
-                        <i class="fas fa-globe fa-3x mb-3" style="color: #45B7D1;"></i>
+                        <div style="font-size: 3rem; margin-bottom: 15px; color: #45B7D1;">
+                            <i class="fas fa-globe"></i>
+                        </div>
                         <h5 class="card-title">Make a Difference</h5>
                         <p class="card-text">
                             Every action counts! Help achieve climate goals (SDG-13).
@@ -176,7 +188,7 @@
 
 <!-- CTA Section -->
 <section class="cta-section text-white py-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-    <div class="container text-center">
+    <div class="container text-center position-relative">
         <h2 class="mb-4">Ready to Make a Difference?</h2>
         {% if user.is_authenticated %}
             <p class="lead mb-4">Start calculating your carbon footprint today and join thousands making an impact.</p>
@@ -185,13 +197,42 @@
             </a>
         {% else %}
             <p class="lead mb-4">Join our community and take control of your environmental impact.</p>
-            <a href="{% url 'signup' %}" class="btn btn-light btn-lg me-2">
-                <i class="fas fa-user-plus"></i> Sign Up Free
-            </a>
-            <a href="{% url 'login' %}" class="btn btn-outline-light btn-lg">
-                <i class="fas fa-sign-in-alt"></i> Login
-            </a>
+            <div class="d-flex flex-wrap gap-3 justify-content-center">
+                <a href="{% url 'signup' %}" class="btn btn-light btn-lg">
+                    <i class="fas fa-user-plus"></i> Sign Up Free
+                </a>
+                <a href="{% url 'login' %}" class="btn btn-outline-light btn-lg">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </a>
+            </div>
         {% endif %}
     </div>
 </section>
+
+<style>
+    @keyframes float {
+        0%, 100% {
+            transform: translateY(0px);
+        }
+        50% {
+            transform: translateY(-20px);
+        }
+    }
+    
+    .gap-3 {
+        --bs-gap: 1rem;
+    }
+    
+    @media (max-width: 768px) {
+        .hero-section .d-flex,
+        .cta-section .d-flex {
+            flex-direction: column !important;
+        }
+        
+        .hero-section .btn,
+        .cta-section .btn {
+            width: 100%;
+        }
+    }
+</style>
 {% endblock %}
